@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: market-quote-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: "off"

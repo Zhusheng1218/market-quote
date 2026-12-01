@@ -1,0 +1,264 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "行情台 API",
+    "description": "沪深 A 股行情查询。当前数据源为固定的模拟行情。",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quote": {
+      "get": {
+        "summary": "Get Quote",
+        "operationId": "get_quote_api_v1_quote_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "股票代码缺失或格式不正确",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "未找到匹配标的",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "行情服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "600519",
+            "description": "六位股票代码，可带 SSE: 或 SZSE: 前缀"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_SYMBOL",
+              "SYMBOL_NOT_FOUND",
+              "QUOTE_UNAVAILABLE"
+            ],
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "HistoryPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "close": {
+            "type": "number",
+            "title": "Close"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "close"
+        ],
+        "title": "HistoryPoint"
+      },
+      "QuoteResponse": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "SSE",
+              "SZSE"
+            ],
+            "title": "Exchange"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "currency": {
+            "type": "string",
+            "const": "CNY",
+            "title": "Currency"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Asof"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/QuoteValues"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryPoint"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol",
+          "code",
+          "exchange",
+          "name",
+          "currency",
+          "source",
+          "asOf",
+          "quote",
+          "history"
+        ],
+        "title": "QuoteResponse"
+      },
+      "QuoteValues": {
+        "properties": {
+          "price": {
+            "type": "number",
+            "title": "Price"
+          },
+          "change": {
+            "type": "number",
+            "title": "Change"
+          },
+          "changePct": {
+            "type": "number",
+            "title": "Changepct"
+          },
+          "open": {
+            "type": "number",
+            "title": "Open"
+          },
+          "previousClose": {
+            "type": "number",
+            "title": "Previousclose"
+          },
+          "high": {
+            "type": "number",
+            "title": "High"
+          },
+          "low": {
+            "type": "number",
+            "title": "Low"
+          },
+          "volumeShares": {
+            "type": "integer",
+            "title": "Volumeshares"
+          },
+          "turnoverCny": {
+            "type": "number",
+            "title": "Turnovercny"
+          }
+        },
+        "type": "object",
+        "required": [
+          "price",
+          "change",
+          "changePct",
+          "open",
+          "previousClose",
+          "high",
+          "low",
+          "volumeShares",
+          "turnoverCny"
+        ],
+        "title": "QuoteValues"
+      }
+    }
+  }
+}

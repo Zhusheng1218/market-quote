@@ -1,0 +1,22 @@
+# Local environments and dependencies
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+
+# Builds, caches and test artifacts
+dist/
+coverage/
+playwright-report/
+test-results/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.log
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
