@@ -1,6 +1,6 @@
 # 行情台
 
-React 和 FastAPI 分开运行的沪深 A 股行情演示。页面提交股票代码，FastAPI 从仓库内固定数据读取报价与 30 个收盘点；页面根据真实 HTTP 响应渲染结果。首页等待输入，点击任一示例也可直接查询。
+React 和 FastAPI 分开运行的沪深 A 股行情演示。页面提交股票代码，FastAPI 从仓库内固定数据读取报价与 30 个收盘点；页面根据真实 HTTP 响应渲染结果。首页通过现有查询接口加载三张样例行情卡，点击卡片会填入代码并查询。查询后可打开同页个股详情，继续查看当前响应的放大走势、区间最高/最低收盘和最近收盘。数据说明区包含行情时点、字段单位和接口文档链接。
 
 ## 本地运行
 
@@ -77,4 +77,4 @@ npm run dev -- --port 5180
 
 ## 视觉参考
 
-使用有留白的大标题、白色卡片和克制的蓝色主操作。报价与价格图分成两个相邻区域，窄屏纵向排列。后续可试验与图轴同步的键盘逐点读数。[Apple iPhone](https://www.apple.com.cn/iphone/) · [Dribbble 行情界面参考](https://dribbble.com/search/stock-market-dashboard) · [十字线交互参考](https://tradingview.github.io/lightweight-charts/tutorials/customization/crosshair)
+界面采用深色背景、细描边、统一网格和高对比价格数字。上涨为绿色，下跌为红色，持平为中性色。报价与走势图在桌面并排，窄屏纵向排列。图中悬停或触摸可读日期和收盘价，也可用左右方向键逐点查看。查询历史保留最近五笔成功查询，支持清空。缺失指标显示「—」，当前 Mock 暂无换手率。[Apple iPhone](https://www.apple.com.cn/iphone/) · [Dribbble 行情界面参考](https://dribbble.com/search/stock-market-dashboard) · [十字线交互参考](https://tradingview.github.io/lightweight-charts/tutorials/customization/crosshair)
